@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-11T12:53:50+0000",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu": "not reported",
+  "repeats": 5,
+  "method": "write once; 1 warm-up + N timed aggregates; median milliseconds; no cache flush",
+  "baseline_sha256": "389d35f66ed575e502fbbe005c9182a5ee4b089e31f3c9bfb14a11bb861825c9",
+  "parquet_status": "не запускался (флаг --parquet не установлен)",
+  "clean_rows": 35308,
+  "results": [
+    {
+      "format": "CSV без сжатия",
+      "file": "data/benchmarks/orders.csv",
+      "bytes": 3880785,
+      "write_ms": 5.183,
+      "aggregate_ms_median": 83.743,
+      "engine": "Python csv",
+      "checksum_match": true
+    },
+    {
+      "format": "CSV + gzip",
+      "file": "data/benchmarks/orders.csv.gz",
+      "bytes": 908587,
+      "write_ms": 130.188,
+      "aggregate_ms_median": 105.348,
+      "engine": "Python csv",
+      "checksum_match": true
+    },
+    {
+      "format": "CSV + bzip2",
+      "file": "data/benchmarks/orders.csv.bz2",
+      "bytes": 612124,
+      "write_ms": 359.354,
+      "aggregate_ms_median": 252.265,
+      "engine": "Python csv",
+      "checksum_match": true
+    },
+    {
+      "format": "CSV + xz",
+      "file": "data/benchmarks/orders.csv.xz",
+      "bytes": 667128,
+      "write_ms": 2333.435,
+      "aggregate_ms_median": 128.46,
+      "engine": "Python csv",
+      "checksum_match": true
+    },
+    {
+      "format": "JSON Lines",
+      "file": "data/benchmarks/orders.jsonl",
+      "bytes": 9777102,
+      "write_ms": 180.683,
+      "aggregate_ms_median": 134.095,
+      "engine": "Python json",
+      "checksum_match": true
+    },
+    {
+      "format": "SQLite",
+      "file": "data/benchmarks/orders.sqlite",
+      "bytes": 1777664,
+      "write_ms": 82.511,
+      "aggregate_ms_median": 35.144,
+      "engine": "SQLite SQL",
+      "checksum_match": true
+    }
+  ]
+}
